@@ -40,7 +40,7 @@ pi install git:github.com/elt7613/pi-git-assistant
 ### Optional Arguments
 Append these to any command to customize the LLM's behavior:
 - `give pr description` — Generates a comprehensive PR description alongside the commit.
-- `use branch <name>` — Forces the LLM to commit to the specified branch instead of analyzing and creating its own. *(e.g., `/git-commit use branch feat/auth`)*
+- `use branch <name>` — Forces the LLM to commit to the specified branch instead of using the current branch by default. *(e.g., `/git-commit use branch feat/auth`)*
 
 ## 🧠 How It Works
 
@@ -68,10 +68,10 @@ Before the agent can **autonomously** execute a git commit, you must explicitly 
 
 ## 🛡️ Strict Safety & Branch Rules
 
-We enforce strict guardrails inside the LLM prompt to protect your repository:
+We enforce guardrails inside the LLM prompt to protect your repository while respecting your current workflow:
 
-- **Protected Branches:** It will **always** create a new branch if you are currently on `main`, `master`, or `develop`.
-- **Zero Hallucination Tolerance:** Current branches get no special treatment. If the code changes do not perfectly match the current branch intent, the LLM will create a new one.
+- **Current Branch by Default:** It commits on the current branch by default with `branchAction="stay"`, including when the current branch is `main`, `master`, or `develop`.
+- **Explicit Branch Changes:** It switches or creates branches only when you request a specific branch/new branch or the current branch is clearly unsafe or unrelated.
 - **Safe Commands Only:** The extension operates purely through read-only git analysis until the final execution. It uses `git checkout`, `git add`, and `git commit`.
   - *It **never** uses stash, restore, reset, rebase, merge, cherry-pick, clean, pull, or push.*
 
