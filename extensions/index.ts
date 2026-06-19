@@ -53,8 +53,8 @@ export default function (pi: ExtensionAPI) {
 		promptSnippet: "Execute a git commit with branch, message, and file decisions",
 		promptGuidelines: [
 			"Use git_commit_execute only after analyzing the git diff and branch context provided in the conversation.",
-			"The branchAction must be 'stay', 'switch', or 'create' based on careful analysis.",
-			"Protected branches (main/master/develop) must always use 'create'.",
+			"Default branchAction to 'stay' on the current branch unless the user asks for another branch or a new branch is clearly necessary.",
+			"Existing branches, including main/master/develop, are valid commit targets when branchAction is 'stay'.",
 			"Commit message must be imperative present tense and under 72 characters.",
 			"filesToStage should include only the relevant files, not the entire repo.",
 		],
